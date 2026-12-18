@@ -1,8 +1,8 @@
-# Habitt web verification
+﻿# Habitt web verification
 
 Executed: 2026-12-17T21:10:24.067Z
 Target: http://localhost:8081
-Viewport: 393 × 852 CSS pixels, 1× device scale
+Viewport: 393 Ã— 852 CSS pixels, 1Ã— device scale
 Browser: Isolated Playwright Chromium context
 Unit-test exit status: 0
 
@@ -55,7 +55,7 @@ Unit-test exit status: 0
 - screenshots/17-api-error.png
 - screenshots/18-api-recovered.png
 - screenshots/19-light-settings.png
-- screenshots/review-QA14.png
+- screenshots/20-dark-settings.png
 
 Native reminder delivery is pending. Review any FAIL / REVIEW or NOT RUN entries before submission. These screenshots show real web execution, not native Android.
 
@@ -66,3 +66,4 @@ None captured.
 ## Runner stopped
 
 Expected aria-checked=true; received null
+

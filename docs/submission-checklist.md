@@ -24,11 +24,11 @@ Actual web screenshots are available in [the evidence folder](../evidence/Habitt
 | Settings menu and profile | 13-settings-menu.png, 14-profile.png |
 | API quote, refresh, error and recovery | 15-live-api-quote.png through 18-api-recovered.png |
 | Light settings | 19-light-settings.png |
-| Dark settings | review-QA14.png (dark mode visible; persistence assertion needs review) |
-| Saved reminder preferences | Not captured |
-| Actual OS-delivered notification | Pending native device verification |
+| Dark settings | 20-dark-settings.png (original capture review-QA14.png; persistence assertion needs review) |
+| Reminder configuration and test scheduling | 21-reminder-settings.png (Android / Expo Go) |
+| Actual OS-delivered notification | 22-native-notification.png (Android / Expo Go) |
 
-On Mac or Windows, web preview can be used for most screens if permitted by the grader. Use a compatible native app/development build and real device for notifications. Restart rather than simply navigating away when proving persistence. Ensure no passwords, tokens, or confidential information are visible.
+The two Android screenshots supplement the original 20 web screenshots. The five-second test notification was delivered successfully; repeat daily scheduling, habit-specific delivery and cancellation are not independently verified. On Mac or Windows, web preview can be used for most screens if permitted by the grader. Use a compatible native app/development build and real device for notifications. Restart rather than simply navigating away when proving persistence. Ensure no passwords, tokens, or confidential information are visible.
 
 ## C. Submit
 - [x] Run local tests, type check and web export successfully.

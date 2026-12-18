@@ -41,7 +41,7 @@ Create a new test account (minimum eight characters for the password). The accou
 - [Web test report](evidence/Habitt_Web_2026-12-17T21-09-53-878Z/test-report.md)
 - [Verification summary](docs/verification.md)
 
-The web report contains passed, not-run and review cases. Native notification delivery remains pending.
+The web report contains passed, not-run and review cases. Android test notification delivery was verified through Expo Go. See [reminder settings](evidence/Habitt_Web_2026-12-17T21-09-53-878Z/screenshots/21-reminder-settings.png) and [Android notification delivery](evidence/Habitt_Web_2026-12-17T21-09-53-878Z/screenshots/22-native-notification.png). Repeated daily delivery, individual habit alerts and cancellation remain unverified on-device.
 
 ## Project structure
 
@@ -81,4 +81,4 @@ A successful web export writes `dist/`, which can be deployed to a static host w
 
 This is an academic local-first prototype, not a cloud-authenticated production service. Local AsyncStorage is unencrypted, sessions are trusted on this device, and physical/browser access to data is not protected by a remote backend. No cross-device sync, password recovery, or migration from the earlier project's legacy data format is provided. The public quotes endpoint requires internet access and is third-party. Background notification delivery depends on device permissions and operating system scheduling; verify it on the actual target device.
 
-This source uses the supplied original Figma designs as its visual reference. The code is published in the master branch of the existing GitHub repository. All 16 domain tests, TypeScript validation and the web export passed. On-device notification delivery has not been verified; this is not a production release. Publishing to app stores additionally requires developer accounts, signing, privacy disclosures, platform review and current SDK compliance.
+This source uses the supplied original Figma designs as its visual reference. The code is published in the master branch of the existing GitHub repository. All 16 domain tests, TypeScript validation and the web export passed. A native Android five-second test notification was delivered successfully via Expo Go; further native reminder scenarios and iOS notification delivery remain unverified. This is not a production release. Publishing to app stores additionally requires developer accounts, signing, privacy disclosures, platform review and current SDK compliance.

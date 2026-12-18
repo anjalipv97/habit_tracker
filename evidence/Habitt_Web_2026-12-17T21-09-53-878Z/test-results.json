@@ -1,7 +1,7 @@
-{
+﻿{
   "executedAt": "2026-12-17T21:10:24.067Z",
   "url": "http://localhost:8081",
-  "viewport": "393 × 852 CSS pixels, 1× device scale",
+  "viewport": "393 Ã— 852 CSS pixels, 1Ã— device scale",
   "testBrowser": "Isolated Playwright Chromium context",
   "unitTestExitStatus": 0,
   "results": [
@@ -176,7 +176,7 @@
     "17-api-error.png",
     "18-api-recovered.png",
     "19-light-settings.png",
-    "review-QA14.png"
+    "20-dark-settings.png"
   ],
   "pageErrors": [],
   "runnerError": "Expected aria-checked=true; received null"
