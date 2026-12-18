@@ -1,18 +1,26 @@
 # Verification report
-## Performed in this environment
-- Node domain test suite: 16 tests passed; see `test-output.txt`.
-- Model and earlier Figma generator JavaScript syntax checked.
-- Package/config JSON parsed, routes and file paths inspected.
-- Original icon assets and earlier wireframe contact sheet generated and inspected. The current package retains the nine original Figma exports.
 
-## Not performed
-- Clone/merge of upstream GitHub (network access prevented cloning).
-- Dependency installation, TypeScript typecheck and Metro/Expo native or web build (registry inaccessible).
-- Mobile-device tests, OS notification delivery, or network API runtime.
-- Figma plugin execution or actual Figma cloud share link.
-- GitHub push, EAS store signing, store publication, peer assessment submission.
+## Automated validation
 
-This is a corrected self-contained source candidate for owner validation. It is **not** a certified executable or store-approved release. The included test plan, GitHub workflow and publishing instructions support completing the pending items. The supplied PNG depicts planned wireframes, not fabricated runtime evidence.
+The published master branch was validated on 18 December 2026. [GitHub Actions run #2](https://github.com/anjalipv97/habit_tracker/actions/runs/50237416593), commit e6e622f, completed successfully and uploaded the habitt-web artifact.
 
-## Maintenance pass
-Source and test files were formatted and parsed using the TypeScript printer. The 16 domain tests passed again. Superseded alternative wireframes and their generator were removed from the package. No dependency installation, full typecheck, device test or GitHub push was performed during this pass.
+| Check | Result |
+|---|---|
+| Node domain tests | 16 passed, 0 failed |
+| TypeScript typecheck | Passed |
+| Expo web export | Passed (dist/) |
+| GitHub Actions | Passed |
+
+The local web export reported a non-blocking noble/hashes import warning. The GitHub run also reported one warning.
+
+## Executed web evidence
+
+- [Actual screenshots (20)](../evidence/Habitt_Web_2026-12-17T21-09-53-878Z/screenshots/)
+- [Detailed web test report](../evidence/Habitt_Web_2026-12-17T21-09-53-878Z/test-report.md)
+- [Recorded unit-test output](../evidence/Habitt_Web_2026-12-17T21-09-53-878Z/unit-tests.txt)
+
+The recorded browser run contains 11 passed scenarios, 1 review/failure, 8 not run, and 5 pending native-device scenarios. Dark mode is visible in the captured screenshot; the automated persistence assertion requires review. The browser report captured no runtime errors. The API failure test simulated an unsuccessful request.
+
+## Limitations
+
+The web evidence covers the tested browser environment; it is not proof of native Android/iOS reminder delivery. Native notification scheduling and delivery, incomplete browser cases, and actual store publication remain unverified. The Figma exports are design references, not application screenshots. This is an academic prototype, not a store-approved production release.

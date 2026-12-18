@@ -8,7 +8,7 @@ Habitt helps people plan daily routines, track completion, save favorites and pe
 
 ![Original Figma login design](design/original-figma/Login.png)
 
-> The image above is from the original Figma export, not an executed-app screenshot. See [the evidence checklist](docs/submission-checklist.md) for the real screenshots to capture after testing.
+> The image above is from the original Figma export, not an executed-app screenshot. See the [actual application screenshots](evidence/Habitt_Web_2026-12-17T21-09-53-878Z/screenshots/) and [web test report](evidence/Habitt_Web_2026-12-17T21-09-53-878Z/test-report.md) for runtime evidence.
 
 ## Quick start (Mac / Windows / Linux)
 
@@ -34,6 +34,14 @@ Create a new test account (minimum eight characters for the password). The accou
 | 4 | [Menu](src/app/settings-menu.tsx), [settings](src/app/settings.tsx), [theme components](src/components/ui.tsx) |
 | 5 | [Notification screen](src/app/notifications.tsx), [native reminder scheduling](src/lib/notifications.native.ts), [marketplace draft](docs/marketplace-listing.md) |
 | 6 | [Evidence checklist](docs/submission-checklist.md), [test plan](docs/test-plan.md), [verification report](docs/verification.md), [publishing guide](docs/publish.md) |
+
+## Runtime evidence
+
+- [20 actual web screenshots](evidence/Habitt_Web_2026-12-17T21-09-53-878Z/screenshots/)
+- [Web test report](evidence/Habitt_Web_2026-12-17T21-09-53-878Z/test-report.md)
+- [Verification summary](docs/verification.md)
+
+The web report contains passed, not-run and review cases. Native notification delivery remains pending.
 
 ## Project structure
 
@@ -67,10 +75,10 @@ npm run typecheck
 npm run build:web
 ```
 
-A successful web export writes `dist/`, which can be deployed to a static host with SPA fallback routing. GitHub Actions is configured to validate the repository and upload the web export; it has not yet run. For Android/iOS preview and store packaging, follow [publishing guide](docs/publish.md).
+A successful web export writes `dist/`, which can be deployed to a static host with SPA fallback routing. The [successful GitHub Actions validation](https://github.com/anjalipv97/habit_tracker/actions/runs/50237416593) completed on the master branch (commit e6e622f), including dependency validation, unit tests, TypeScript checking, and web export. The workflow uploaded the habitt-web artifact. For Android/iOS preview and store packaging, follow [publishing guide](docs/publish.md).
 
 ## Important limitations
 
 This is an academic local-first prototype, not a cloud-authenticated production service. Local AsyncStorage is unencrypted, sessions are trusted on this device, and physical/browser access to data is not protected by a remote backend. No cross-device sync, password recovery, or migration from the earlier project's legacy data format is provided. The public quotes endpoint requires internet access and is third-party. Background notification delivery depends on device permissions and operating system scheduling; verify it on the actual target device.
 
-This source uses the supplied original Figma designs as its visual reference. The prior GitHub repository was not modified. The domain tests were run successfully; the Expo build and on-device notification behavior require validation on the owner's machine or CI before declaring a production release. Publishing to app stores additionally requires developer accounts, signing, privacy disclosures, platform review and current SDK compliance.
+This source uses the supplied original Figma designs as its visual reference. The code is published in the master branch of the existing GitHub repository. All 16 domain tests, TypeScript validation and the web export passed. On-device notification delivery has not been verified; this is not a production release. Publishing to app stores additionally requires developer accounts, signing, privacy disclosures, platform review and current SDK compliance.

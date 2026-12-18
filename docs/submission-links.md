@@ -1,9 +1,9 @@
 # Submission links
-The corrected project must first be pushed by the owner. These are templates **not yet verified as live**. The included publication script uses a new `capstone-final` branch to avoid overwriting your existing main/master branches.
+The completed app source and evidence are publicly available on the master branch. Use the exact branch URLs below for the peer assessment.
 
-Repository branch: https://github.com/anjalipv97/habit_tracker/tree/capstone-final
+Repository branch: https://github.com/anjalipv97/habit_tracker/tree/master
 
-Base URL for all file links: `https://github.com/anjalipv97/habit_tracker/blob/capstone-final/`
+Base URL for all file links: `https://github.com/anjalipv97/habit_tracker/blob/master/`
 
 | Grading item | Append path to base URL |
 |---|---|
@@ -21,5 +21,10 @@ Base URL for all file links: `https://github.com/anjalipv97/habit_tracker/blob/c
 | Native schedule | src/lib/notifications.native.ts |
 | Marketplace draft | docs/marketplace-listing.md |
 | Wireframe evidence | design/original-figma/ |
+| Actual web test report | evidence/Habitt_Web_2026-12-17T21-09-53-878Z/test-report.md |
+| Verification report | docs/verification.md |
 
-Use the original [shared Figma design](https://www.figma.com/design/LM4L5cNMFj863ZCbxq5yQz/Login?node-id=0-1) and actual screenshots separately. If merging into the default branch, update the branch segment in URLs accordingly.
+Use the original [shared Figma design](https://www.figma.com/design/LM4L5cNMFj863ZCbxq5yQz/Login?node-id=0-1) and actual screenshots separately. Use the actual runtime screenshots separately from the original design exports.
+
+- [Actual screenshots](https://github.com/anjalipv97/habit_tracker/tree/master/evidence/Habitt_Web_2026-12-17T21-09-53-878Z/screenshots)
+- [Successful GitHub Actions validation](https://github.com/anjalipv97/habit_tracker/actions/runs/50237416593)
