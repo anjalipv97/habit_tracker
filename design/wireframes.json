@@ -1,0 +1,14 @@
+[
+ {"title":"01 · Login","screen":"Welcome back","items":[["brand","Habitt"],["text","Small steps. Strong habits."],["field","Email address"],["field","Password"],["primary","Log in"],["secondary","Create an account"],["text","Account and habits stay on this device."]]},
+ {"title":"02 · Register","screen":"Create account","items":[["field","Your name"],["field","Email address"],["field","Password"],["field","Confirm password"],["primary","Create account"],["secondary","Log in instead"]]},
+ {"title":"03 · Home","screen":"Habitt   ☰","items":[["heading","Hello, Anjali!"],["summary","Today’s progress  1 / 4"],["primary","+ Add habit"],["row","✓ Drink water    ☆"],["row","○ Read 20 minutes    ★"],["row","○ Exercise 30 minutes    ☆"],["row","○ Sleep 8 hours    ☆"],["nav","Home     Favorites     Profile"]]},
+ {"title":"04 · Add / Edit","screen":"Create a habit","items":[["field","Habit name"],["field","Description"],["row","Habit reminder    ○"],["field","Reminder time  HH:MM"],["primary","Save"],["secondary","Cancel"]]},
+ {"title":"05 · Detail","screen":"Habit details","items":[["heading","Read 20 minutes"],["text","Build a daily reading habit."],["primary","Mark as completed"],["field","My notes"],["primary","Save"],["row","Reminder 19:00"],["secondary","Edit habit"],["secondary","Add to favorites"],["secondary","Delete habit"]]},
+ {"title":"06 · Favorites","screen":"Favorites","items":[["row","○ Read 20 minutes    ★"],["nav","Home     Favorites     Profile"]]},
+ {"title":"07 · Profile","screen":"Profile","items":[["heading","Anjali"],["text","anjali@example.com"],["summary","Total habits: 4"],["row","Saved favorites: 1"],["secondary","Log out"],["nav","Home     Favorites     Profile"]]},
+ {"title":"08 · Settings menu","screen":"Menu","items":[["row","Settings  ›"],["row","Favorites  ›"],["row","Notifications  ›"],["row","Daily inspiration  ›"],["row","Profile  ›"],["row","Privacy & data  ›"],["secondary","Log out"]]},
+ {"title":"09 · Settings","screen":"Settings","items":[["row","Dark mode   ○"],["heading","Language"],["primary","English ✓"],["secondary","Malayalam"],["row","Notifications  ›"],["row","Privacy & data  ›"]]},
+ {"title":"10 · Notifications","screen":"Notifications","items":[["row","Enable notifications  ○"],["row","Daily reminder  ✓"],["field","Reminder time  08:00"],["row","Individual habit alerts  ○"],["primary","Save & apply"],["secondary","Send test notification"]]},
+ {"title":"11 · External API","screen":"Daily inspiration","items":[["summary","“  A fresh quote appears here.”"],["primary","Refresh quote"],["text","Source: DummyJSON Quotes API"]]},
+ {"title":"12 · Privacy","screen":"Privacy & data","items":[["heading","About Habitt"],["text","Your account and habits are stored locally. No cloud synchronization."],["secondary","Delete local account and data"]]}
+]

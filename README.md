@@ -1,56 +1,76 @@
-# Welcome to your Expo app 👋
+# Habitt — Habit Tracker
+**Mobile App Development Capstone Project — Anjali P V**  
+React Native · Expo Router · TypeScript · AsyncStorage · Expo Notifications
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Habitt helps people plan daily routines, track completion, save favorites and personal notes, and set local reminders. Users can personalize the interface with a light/dark theme and English/Malayalam navigation and settings. Daily Inspiration retrieves random quotes from the public DummyJSON service.
 
-## Get started
+[Original Figma design](https://www.figma.com/design/LM4L5cNMFj863ZCbxq5yQz/Login?node-id=0-1) · [Original exported screens](design/original-figma/)
 
-1. Install dependencies
+![Original Figma login design](design/original-figma/Login.png)
 
-   ```bash
-   npm install
-   ```
+> The image above is from the original Figma export, not an executed-app screenshot. See [the evidence checklist](docs/submission-checklist.md) for the real screenshots to capture after testing.
 
-2. Start the app
+## Quick start (Mac / Windows / Linux)
 
-   ```bash
-   npx expo start
-   ```
+Install Node.js 22 LTS and Git. Open a terminal in this directory:
+```sh
+npm install
+npx expo install --fix
+npm test
+npm run typecheck
+npm run web
+```
+Open the local URL printed by Expo. For native testing, start Expo with `npx expo start` and open the app on a compatible Expo Go or a development build. If the installed Expo Go is not compatible with SDK 54, use a development build or install the matching Expo client where supported. On macOS, Xcode and an iOS simulator can be used with a development build; Android Studio provides an Android emulator. **Test notifications on an actual device.** The project targets Expo SDK 54; `expo install --fix` aligns supported dependencies.
 
-In the output, you'll find options to open the app in a
+Create a new test account (minimum eight characters for the password). The account is local to the app installation/browser origin; it is not an online account. No API keys or backend are required. Use a unique test password (not your actual personal password).
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Core screens
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+| Module | Deliverable |
+|---|---|
+| 1 | [User stories](habit_tracker_user_stories.md), [original Figma wireframes](design/original-figma/), [design guide](design/README.md) |
+| 2 | [Registration](src/app/signup.tsx), [login](src/app/login.tsx), [home](src/app/index.tsx), [habit form](src/app/habit-form.tsx), [details](src/app/detail.tsx), [favorites](src/app/favorites.tsx), [profile](src/app/profile.tsx), [protected routes](src/app/_layout.tsx) |
+| 3 | [Local store](src/lib/store.tsx), [domain logic](src/lib/model.mjs), [API screen](src/app/api.tsx) |
+| 4 | [Menu](src/app/settings-menu.tsx), [settings](src/app/settings.tsx), [theme components](src/components/ui.tsx) |
+| 5 | [Notification screen](src/app/notifications.tsx), [native reminder scheduling](src/lib/notifications.native.ts), [marketplace draft](docs/marketplace-listing.md) |
+| 6 | [Evidence checklist](docs/submission-checklist.md), [test plan](docs/test-plan.md), [verification report](docs/verification.md), [publishing guide](docs/publish.md) |
 
-## Get a fresh project
+## Project structure
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/app/              Expo Router screens
+src/components/       Shared UI, theme, and habit components
+src/lib/              Local store, credential verifier, translations, validation, notification adapters
+assets/               Original app icon and favicon
+design/               Original Figma reference screen exports
+tests/                Dependency-free Node domain tests
+docs/                 QA, submission, release and privacy information
+.github/workflows/    GitHub build validation
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Features and implementation
 
-### Other setup steps
+- Local registration, credential verification, unique emails and protected routes. The local password verifier is salted PBKDF2; plaintext passwords are never saved. Sessions and per-account data persist in AsyncStorage.
+- Create, edit and delete custom habits; save notes, set favorite status, and track completion separately by local calendar day.
+- Light/dark theme, English/Malayalam interface controls, persisted settings and account-specific overview.
+- Native local daily/habit reminders with notification permission handling, cancel/reschedule behavior and 5-second test alerts. The web preview intentionally does **not** falsely simulate native background delivery.
+- Random inspirational quotes via DummyJSON with timeout, loading, error and refresh controls.
+- Local data deletion and privacy screen.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+The supplied default habits and user-entered habit names/notes are content; they are not automatically translated. The application controls are translated.
 
-## Learn more
+## Verify and release
 
-To learn more about developing your project with Expo, look at the following resources:
+```sh
+npm test
+npm run typecheck
+npm run build:web
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+A successful web export writes `dist/`, which can be deployed to a static host with SPA fallback routing. GitHub Actions is configured to validate the repository and upload the web export; it has not yet run. For Android/iOS preview and store packaging, follow [publishing guide](docs/publish.md).
 
-## Join the community
+## Important limitations
 
-Join our community of developers creating universal apps.
+This is an academic local-first prototype, not a cloud-authenticated production service. Local AsyncStorage is unencrypted, sessions are trusted on this device, and physical/browser access to data is not protected by a remote backend. No cross-device sync, password recovery, or migration from the earlier project's legacy data format is provided. The public quotes endpoint requires internet access and is third-party. Background notification delivery depends on device permissions and operating system scheduling; verify it on the actual target device.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+This source uses the supplied original Figma designs as its visual reference. The prior GitHub repository was not modified. The domain tests were run successfully; the Expo build and on-device notification behavior require validation on the owner's machine or CI before declaring a production release. Publishing to app stores additionally requires developer accounts, signing, privacy disclosures, platform review and current SDK compliance.

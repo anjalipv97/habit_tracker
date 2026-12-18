@@ -1,89 +1,53 @@
-import { useRouter } from "expo-router";
-import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
-
-export default function SettingsScreen() {
-  const router = useRouter();
-
-  const [darkMode, setDarkMode] = useState(false);
-  const [language, setLanguage] = useState("English");
-  const [reminder, setReminder] = useState(true);
-
-  return (
-    <View style={styles.container}>
-      <Pressable onPress={() => router.back()}>
-        <Text style={styles.back}>← Back to Menu</Text>
-      </Pressable>
-
-      <Text style={styles.title}>Settings</Text>
-
-      <View style={styles.settingRow}>
-        <Text style={styles.settingText}>🌙 Dark Mode</Text>
-        <Pressable onPress={() => setDarkMode(!darkMode)}>
-          <Text style={styles.value}>{darkMode ? "ON" : "OFF"} ›</Text>
-        </Pressable>
-      </View>
-
-      <View style={styles.settingRow}>
-        <Text style={styles.settingText}>🌐 Language</Text>
-        <Pressable
-          onPress={() =>
-            setLanguage(language === "English" ? "Malayalam" : "English")
-          }
-        >
-          <Text style={styles.value}>{language} ›</Text>
-        </Pressable>
-      </View>
-
-      <View style={styles.settingRow}>
-        <Text style={styles.settingText}>⏰ Daily Reminder</Text>
-        <Pressable onPress={() => setReminder(!reminder)}>
-          <Text style={styles.value}>{reminder ? "ON" : "OFF"} ›</Text>
-        </Pressable>
-      </View>
-
-      <View style={styles.settingRow}>
-        <Text style={styles.settingText}>🔒 Privacy</Text>
-        <Text style={styles.value}>›</Text>
-      </View>
-    </View>
-  );
+import React, { useState } from 'react';
+import { Pressable, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useApp } from '../lib/store';
+import type { Prefs } from '../lib/types';
+import { useError } from '../components/ui';
+import { AlertLine, Canvas, FButton, FText, Tabs, useDesign } from '../components/figma';
+export default function Settings() {
+    const { profile, t, change } = useApp();
+    const router = useRouter();
+    const d = useDesign();
+    const formatError = useError();
+    const [status, setStatus] = useState(''), [error, setError] = useState(false), [busy, setBusy] = useState(false), [languageOpen, setLanguageOpen] = useState(false);
+    const update = async (patch: Partial<Prefs>) => { if (busy)
+        return; setBusy(true); try {
+        const ok = await change(p => ({ ...p, prefs: { ...p.prefs, ...patch } }));
+        setError(!ok);
+        setStatus(t(ok ? 'noteSaved' : 'reminderFailed'));
+    }
+    catch (e) {
+        setError(true);
+        setStatus(formatError(e));
+    }
+    finally {
+        setBusy(false);
+    } };
+    const english = profile.prefs.language === 'en';
+    const rows = [
+        { label: t('notifications'), symbol: '🔔', action: () => router.push('/notifications') },
+        { label: english ? 'Dark Mode' : t('dark'), symbol: '🌙', action: () => update({ theme: profile.prefs.theme === 'dark' ? 'light' : 'dark' }) },
+        { label: t('language'), symbol: '🌐', action: () => setLanguageOpen(v => !v) },
+        { label: english ? 'Daily Reminder' : t('dailyReminder'), symbol: '⏰', action: () => router.push('/notifications') },
+        { label: english ? 'Privacy' : t('privacy'), symbol: '🔒', action: () => router.push('/privacy') }
+    ];
+    return <Canvas>
+  <View style={{ marginTop: d.px(15), alignSelf: 'center', width: d.px(349), minHeight: d.px(602), backgroundColor: d.dark ? d.pink : '#F5EFEF', borderColor: d.border, borderWidth: 1, paddingTop: d.px(14), paddingHorizontal: d.px(9), paddingBottom: d.px(20) }}>
+   <FText size={24} weight="600" style={{ marginLeft: d.px(5), color: d.dark ? d.text : '#333333' }}>{t('settings')}</FText>
+   <View style={{ marginTop: d.px(43), gap: d.px(28) }}>
+    {rows.map((row, i) => <React.Fragment key={row.symbol}>
+     <Pressable accessibilityRole={i === 1 ? "switch" : "button"} accessibilityLabel={i === 1 ? t('dark') : row.label} accessibilityState={i === 1 ? { checked: profile.prefs.theme === 'dark' } : undefined} onPress={row.action} disabled={busy} style={{ width: '100%', minHeight: d.px(55), borderRadius: d.px(12), borderWidth: 1, borderColor: d.border, flexDirection: 'row', alignItems: 'center', paddingHorizontal: d.px(15), gap: d.px(5) }}>
+      <FText size={15}>{row.symbol}</FText><FText size={16} weight="500" style={{ flex: 1 }}>{row.label}</FText><FText size={22} weight="600" style={{ marginRight: d.px(5) }}>{i === 2 && languageOpen ? '⌄' : '›'}</FText>
+     </Pressable>
+     {i === 2 && languageOpen && <View style={{ width: '100%', gap: d.px(8), marginTop: d.px(-15) }}>
+      <FButton label={t('english') + (profile.prefs.language === 'en' ? ' ✓' : '')} background={d.paper} color={d.link} onPress={() => { update({ language: 'en' }); setLanguageOpen(false); }}/>
+      <FButton label={t('malayalam') + (profile.prefs.language === 'ml' ? ' ✓' : '')} background={d.paper} color={d.link} onPress={() => { update({ language: 'ml' }); setLanguageOpen(false); }}/>
+     </View>}
+    </React.Fragment>)}
+   </View>
+   <AlertLine message={status} error={error}/>
+   <Tabs style={{ marginTop: d.px(20), minHeight: d.px(57) }}/>
+  </View>
+ </Canvas>;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#F8F5FC",
-    padding: 24,
-    paddingTop: 55,
-  },
-  back: {
-    color: "#8B5CF6",
-    fontSize: 16,
-    marginBottom: 25,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: "bold",
-    color: "#333333",
-    marginBottom: 25,
-  },
-  settingRow: {
-    backgroundColor: "white",
-    padding: 20,
-    borderRadius: 14,
-    marginBottom: 14,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  settingText: {
-    fontSize: 16,
-    color: "#333333",
-  },
-  value: {
-    fontSize: 14,
-    color: "#8B5CF6",
-    fontWeight: "bold",
-  },
-});

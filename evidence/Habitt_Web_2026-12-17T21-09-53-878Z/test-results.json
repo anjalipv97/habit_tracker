@@ -1,0 +1,183 @@
+{
+  "executedAt": "2026-12-17T21:10:24.067Z",
+  "url": "http://localhost:8081",
+  "viewport": "393 × 852 CSS pixels, 1× device scale",
+  "testBrowser": "Isolated Playwright Chromium context",
+  "unitTestExitStatus": 0,
+  "results": [
+    {
+      "id": "QA01",
+      "label": "Protected screens",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "QA02",
+      "label": "Registration",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "QA03",
+      "label": "Registration validation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "QA04",
+      "label": "Invalid login",
+      "status": "NOT RUN",
+      "detail": "Previous step blocked execution."
+    },
+    {
+      "id": "QA05",
+      "label": "Valid login",
+      "status": "NOT RUN",
+      "detail": "Previous step blocked execution."
+    },
+    {
+      "id": "QA06",
+      "label": "Duplicate email",
+      "status": "NOT RUN",
+      "detail": "Previous step blocked execution."
+    },
+    {
+      "id": "QA07",
+      "label": "Create habit",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "QA08",
+      "label": "Invalid habit",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "QA09",
+      "label": "Edit habit and notes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "QA10",
+      "label": "Completion, progress and favorites",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "QA11",
+      "label": "Persistence after reload",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "QA12",
+      "label": "Separate accounts",
+      "status": "NOT RUN",
+      "detail": "Previous step blocked execution."
+    },
+    {
+      "id": "QA13",
+      "label": "Delete habit",
+      "status": "NOT RUN",
+      "detail": "Previous step blocked execution."
+    },
+    {
+      "id": "QA14",
+      "label": "Dark theme persistence",
+      "status": "FAIL / REVIEW",
+      "detail": "Expected aria-checked=true; received null"
+    },
+    {
+      "id": "QA15",
+      "label": "Language change",
+      "status": "NOT RUN",
+      "detail": "Previous step blocked execution."
+    },
+    {
+      "id": "QA16",
+      "label": "Menu, profile and logout",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "QA17",
+      "label": "Live quote and refresh",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "QA18",
+      "label": "API error and retry (simulated request failure)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "QA24",
+      "label": "Web reminder limitation",
+      "status": "NOT RUN",
+      "detail": "Previous step blocked execution."
+    },
+    {
+      "id": "QA25",
+      "label": "Delete local account",
+      "status": "NOT RUN",
+      "detail": "Previous step blocked execution."
+    },
+    {
+      "id": "QA19",
+      "label": "Native Android notification test",
+      "status": "PENDING",
+      "detail": "Requires real native device; web cannot establish delivery."
+    },
+    {
+      "id": "QA20",
+      "label": "Native Android notification test",
+      "status": "PENDING",
+      "detail": "Requires real native device; web cannot establish delivery."
+    },
+    {
+      "id": "QA21",
+      "label": "Native Android notification test",
+      "status": "PENDING",
+      "detail": "Requires real native device; web cannot establish delivery."
+    },
+    {
+      "id": "QA22",
+      "label": "Native Android notification test",
+      "status": "PENDING",
+      "detail": "Requires real native device; web cannot establish delivery."
+    },
+    {
+      "id": "QA23",
+      "label": "Native Android notification test",
+      "status": "PENDING",
+      "detail": "Requires real native device; web cannot establish delivery."
+    }
+  ],
+  "screenshots": [
+    "01-login.png",
+    "02-signup.png",
+    "03-registration-validation.png",
+    "04-home.png",
+    "05-habit-validation.png",
+    "06-add-habit.png",
+    "07-habit-detail.png",
+    "08-completed.png",
+    "09-home-progress.png",
+    "10-favorites.png",
+    "11-before-reload.png",
+    "12-after-reload.png",
+    "13-settings-menu.png",
+    "14-profile.png",
+    "15-live-api-quote.png",
+    "16-refreshed-quote.png",
+    "17-api-error.png",
+    "18-api-recovered.png",
+    "19-light-settings.png",
+    "review-QA14.png"
+  ],
+  "pageErrors": [],
+  "runnerError": "Expected aria-checked=true; received null"
+}

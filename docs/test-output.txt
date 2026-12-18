@@ -1,0 +1,110 @@
+
+> habitt-capstone@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: registration accepts valid unique-format credentials
+ok 1 - registration accepts valid unique-format credentials
+  ---
+  duration_ms: 1.655438
+  type: 'test'
+  ...
+# Subtest: email is normalized and invalid addresses rejected
+ok 2 - email is normalized and invalid addresses rejected
+  ---
+  duration_ms: 0.219495
+  type: 'test'
+  ...
+# Subtest: reject missing name, invalid email, weak and nonmatching password
+ok 3 - reject missing name, invalid email, weak and nonmatching password
+  ---
+  duration_ms: 2.179262
+  type: 'test'
+  ...
+# Subtest: strict 24-hour reminder validation
+ok 4 - strict 24-hour reminder validation
+  ---
+  duration_ms: 0.179986
+  type: 'test'
+  ...
+# Subtest: habit creation trims content and has stable defaults
+ok 5 - habit creation trims content and has stable defaults
+  ---
+  duration_ms: 0.721076
+  type: 'test'
+  ...
+# Subtest: habit form rejects invalid input
+ok 6 - habit form rejects invalid input
+  ---
+  duration_ms: 0.381995
+  type: 'test'
+  ...
+# Subtest: completion is per-day and toggles without losing prior dates
+ok 7 - completion is per-day and toggles without losing prior dates
+  ---
+  duration_ms: 0.245543
+  type: 'test'
+  ...
+# Subtest: progress uses dynamic habit total and resets on new day
+ok 8 - progress uses dynamic habit total and resets on new day
+  ---
+  duration_ms: 0.378209
+  type: 'test'
+  ...
+# Subtest: edit preserves id and favorite, notes persist through JSON roundtrip
+ok 9 - edit preserves id and favorite, notes persist through JSON roundtrip
+  ---
+  duration_ms: 0.509704
+  type: 'test'
+  ...
+# Subtest: deletion removes exactly the chosen habit
+ok 10 - deletion removes exactly the chosen habit
+  ---
+  duration_ms: 0.370538
+  type: 'test'
+  ...
+# Subtest: independent profiles do not share defaults
+ok 11 - independent profiles do not share defaults
+  ---
+  duration_ms: 0.160337
+  type: 'test'
+  ...
+# Subtest: settings survive persistence and missing preferences are repaired
+ok 12 - settings survive persistence and missing preferences are repaired
+  ---
+  duration_ms: 0.119116
+  type: 'test'
+  ...
+# Subtest: disabled reminders never generate schedule
+ok 13 - disabled reminders never generate schedule
+  ---
+  duration_ms: 0.115912
+  type: 'test'
+  ...
+# Subtest: global and individual reminder settings control real plan
+ok 14 - global and individual reminder settings control real plan
+  ---
+  duration_ms: 0.267716
+  type: 'test'
+  ...
+# Subtest: reminder edits and deletion change schedule
+ok 15 - reminder edits and deletion change schedule
+  ---
+  duration_ms: 0.204011
+  type: 'test'
+  ...
+# Subtest: local date is calendar based
+ok 16 - local date is calendar based
+  ---
+  duration_ms: 0.131735
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 82.770986

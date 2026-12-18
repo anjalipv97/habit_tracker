@@ -1,0 +1,21 @@
+import type { Habit, Prefs, Profile, Reminder } from './types';
+import type { Key } from './i18n';
+export const DEFAULT_PREFS: Readonly<Prefs>;
+export function normalizeEmail(value: string): string;
+export function validEmail(value: string): boolean;
+export function validTime(value: string): boolean;
+export function localDay(date?: Date): string;
+export function seedHabits(): Habit[];
+export function newProfile(): Profile;
+export function normalizeProfile(profile: unknown): Profile;
+export function validateHabit(name: string, description: string, reminderTime: string): Key | null;
+export function createHabit(id: string, name: string, description: string, reminderTime: string, reminderEnabled?: boolean): Habit;
+export function toggleCompleted(habit: Habit, day?: string): Habit;
+export function progress(habits: Habit[], day?: string): {
+    done: number;
+    total: number;
+};
+export function replaceHabit(habits: Habit[], id: string, patch: Partial<Habit>): Habit[];
+export function removeHabit(habits: Habit[], id: string): Habit[];
+export function reminderPlan(profile: Profile): Reminder[];
+export function validateRegistration(name: string, email: string, password: string, confirm: string): Key | null;

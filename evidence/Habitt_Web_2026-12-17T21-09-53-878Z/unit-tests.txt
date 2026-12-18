@@ -1,0 +1,26 @@
+✔ registration accepts valid unique-format credentials (0.7634ms)
+✔ email is normalized and invalid addresses rejected (0.0954ms)
+✔ reject missing name, invalid email, weak and nonmatching password (0.0614ms)
+✔ strict 24-hour reminder validation (0.106ms)
+✔ habit creation trims content and has stable defaults (0.4264ms)
+✔ habit form rejects invalid input (0.3659ms)
+✔ completion is per-day and toggles without losing prior dates (0.1839ms)
+✔ progress uses dynamic habit total and resets on new day (0.915ms)
+✔ edit preserves id and favorite, notes persist through JSON roundtrip (0.32ms)
+✔ deletion removes exactly the chosen habit (0.1689ms)
+✔ independent profiles do not share defaults (0.0764ms)
+✔ settings survive persistence and missing preferences are repaired (0.086ms)
+✔ disabled reminders never generate schedule (0.0763ms)
+✔ global and individual reminder settings control real plan (0.0986ms)
+✔ reminder edits and deletion change schedule (0.0605ms)
+✔ local date is calendar based (0.0452ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74.5306
+
+Exit status: 0

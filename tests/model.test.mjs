@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { normalizeEmail, validEmail, validTime, localDay, newProfile, normalizeProfile, createHabit, toggleCompleted, progress, replaceHabit, removeHabit, reminderPlan, validateRegistration, validateHabit } from '../src/lib/model.mjs';
+test('registration accepts valid unique-format credentials', () => assert.equal(validateRegistration('Anjali', 'anjali@example.com', 'a-strong-password', 'a-strong-password'), null));
+test('email is normalized and invalid addresses rejected', () => { assert.equal(normalizeEmail(' A@EXAMPLE.COM '), 'a@example.com'); assert.equal(validEmail('a@b'), false); assert.equal(validEmail('a@b.com'), true); });
+test('reject missing name, invalid email, weak and nonmatching password', () => {
+    assert.equal(validateRegistration('', 'a@b.com', 'password', 'password'), 'nameError');
+    assert.equal(validateRegistration('Anjali', 'invalid', 'password', 'password'), 'emailError');
+    assert.equal(validateRegistration('Anjali', 'a@b.com', 'short', 'short'), 'passwordError');
+    assert.equal(validateRegistration('Anjali', 'a@b.com', 'password', 'different'), 'passwordMismatch');
+});
+test('strict 24-hour reminder validation', () => { for (const time of ['00:00', '08:30', '23:59'])
+    assert.equal(validTime(time), true); for (const time of ['24:00', '12:60', '8:00', 'abc', ''])
+    assert.equal(validTime(time), false); });
+test('habit creation trims content and has stable defaults', () => { const h = createHabit('one', '  Practice  ', '  Daily  ', '12:30', true); assert.equal(h.name, 'Practice'); assert.equal(h.description, 'Daily'); assert.equal(h.reminderEnabled, true); assert.deepEqual(h.completedDays, []); assert.equal(h.favorite, false); });
+test('habit form rejects invalid input', () => { assert.equal(validateHabit(' ', '', '08:00'), 'habitNameError'); assert.equal(validateHabit('Read', 'x'.repeat(501), '08:00'), 'habitDescriptionError'); assert.throws(() => createHabit('1', 'Read', '', '25:00'), /timeError/); });
+test('completion is per-day and toggles without losing prior dates', () => { let h = createHabit('one', 'Read', '', '08:00'); h = toggleCompleted(h, '2026-12-18'); h = toggleCompleted(h, '2026-12-19'); assert.deepEqual(h.completedDays, ['2026-12-18', '2026-12-19']); h = toggleCompleted(h, '2026-12-19'); assert.deepEqual(h.completedDays, ['2026-12-18']); });
+test('progress uses dynamic habit total and resets on new day', () => { const a = toggleCompleted(createHabit('a', 'Read', '', '08:00'), '2026-12-18'); const b = createHabit('b', 'Write', '', '08:00'); assert.deepEqual(progress([a, b], '2026-12-18'), { done: 1, total: 2 }); assert.deepEqual(progress([a, b], '2026-12-19'), { done: 0, total: 2 }); assert.deepEqual(progress([]), { done: 0, total: 0 }); });
+test('edit preserves id and favorite, notes persist through JSON roundtrip', () => { const p = newProfile(); p.habits = replaceHabit(p.habits, 'water', { favorite: true, notes: 'My note', name: 'Drink water' }); const saved = normalizeProfile(JSON.parse(JSON.stringify(p))); assert.equal(saved.habits[0].id, 'water'); assert.equal(saved.habits[0].favorite, true); assert.equal(saved.habits[0].notes, 'My note'); assert.equal(saved.habits[0].name, 'Drink water'); });
+test('deletion removes exactly the chosen habit', () => { const p = newProfile(); assert.equal(removeHabit(p.habits, 'water').length, 3); assert.equal(p.habits.length, 4); });
+test('independent profiles do not share defaults', () => { const a = newProfile(), b = newProfile(); a.prefs.theme = 'dark'; a.habits[0].favorite = true; assert.equal(b.prefs.theme, 'light'); assert.equal(b.habits[0].favorite, false); });
+test('settings survive persistence and missing preferences are repaired', () => { const p = newProfile(); p.prefs.theme = 'dark'; p.prefs.language = 'ml'; const recovered = normalizeProfile(JSON.parse(JSON.stringify(p))); assert.equal(recovered.prefs.theme, 'dark'); assert.equal(recovered.prefs.language, 'ml'); assert.equal(normalizeProfile({ habits: [] }).prefs.reminderTime, '08:00'); });
+test('disabled reminders never generate schedule', () => { const p = newProfile(); p.prefs.habitAlerts = true; p.habits[0].reminderEnabled = true; assert.deepEqual(reminderPlan(p), []); });
+test('global and individual reminder settings control real plan', () => { const p = newProfile(); p.prefs = { ...p.prefs, notifications: true, dailyReminder: true, habitAlerts: true, reminderTime: '07:20' }; p.habits[0].reminderEnabled = true; assert.deepEqual(reminderPlan(p), [{ id: 'daily', time: '07:20', habit: null }, { id: 'water', time: '08:00', habit: p.habits[0].name }]); p.prefs.dailyReminder = false; assert.equal(reminderPlan(p).length, 1); p.prefs.habitAlerts = false; assert.deepEqual(reminderPlan(p), []); });
+test('reminder edits and deletion change schedule', () => { const p = newProfile(); p.prefs = { ...p.prefs, notifications: true, dailyReminder: false, habitAlerts: true }; p.habits = replaceHabit(p.habits, 'read', { reminderEnabled: true, reminderTime: '17:30' }); assert.equal(reminderPlan(p)[0].time, '17:30'); p.habits = removeHabit(p.habits, 'read'); assert.deepEqual(reminderPlan(p), []); });
+test('local date is calendar based', () => assert.equal(localDay(new Date(2026, 11, 18, 0, 1)), '2026-12-18'));
