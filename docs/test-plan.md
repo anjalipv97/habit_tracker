@@ -1,5 +1,6 @@
-# Manual verification plan
-These checks are pending execution on Expo/device; do not mark them passed until performed.
+# Test plan
+
+The following scenarios define expected application behavior. Execution outcomes are documented in [the verification report](verification.md).
 
 | ID | Test | Expected result |
 |---|---|---|
@@ -25,7 +26,7 @@ These checks are pending execution on Expo/device; do not mark them passed until
 | QA20 | Native device: send test, then background app for 5 seconds | OS notification received |
 | QA21 | Set individual reminder for a habit and enable habit alerts | Habit alert fires at selected local time |
 | QA22 | Turn reminders off; modify/delete habit; logout | Existing affected schedules canceled/rescheduled |
-| QA23 | Deny notification permission | Failure is reported, no fake success for actual delivery |
+| QA23 | Deny notification permission | Permission denial is reported and delivery is not confirmed |
 | QA24 | Web notification screen | Native-only limitation is visible; test button disabled |
 | QA25 | Delete a local account and confirm | Account and profile are removed; cannot log in with old credentials |
 

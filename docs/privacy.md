@@ -5,4 +5,4 @@ The Daily Inspiration feature makes an internet request to DummyJSON (https://du
 
 You can delete your local account and associated habits via Menu → Privacy & data → Delete local account and data. You can disable notifications, or revoke permission from device settings. Uninstalling or clearing the app/browser storage may also erase the local data.
 
-No recovery or cross-device backup is offered. Avoid storing confidential or sensitive information. Before store publication, the owner must adapt this draft to the actual release, add an accurate support contact, publish an accessible policy URL, and review dependency/platform disclosures.
+No recovery or cross-device backup is offered. Avoid storing confidential or sensitive information. This draft describes the current educational prototype. A production release requires a release-specific privacy policy, an appropriate support contact and relevant platform and dependency disclosures.

@@ -1,5 +1,5 @@
 # Submission links
-The completed app source and evidence are publicly available on the master branch. Use the exact branch URLs below for the peer assessment.
+The app source and evidence are available on the master branch.
 
 Repository branch: https://github.com/anjalipv97/habit_tracker/tree/master
 
@@ -24,7 +24,7 @@ Base URL for all file links: `https://github.com/anjalipv97/habit_tracker/blob/m
 | Actual web test report | evidence/Habitt_Web_2026-12-17T21-09-53-878Z/test-report.md |
 | Verification report | docs/verification.md |
 
-Use the original [shared Figma design](https://www.figma.com/design/LM4L5cNMFj863ZCbxq5yQz/Login?node-id=0-1) and actual screenshots separately. Use the actual runtime screenshots separately from the original design exports.
+The [original Figma design](https://www.figma.com/design/LM4L5cNMFj863ZCbxq5yQz/Login?node-id=0-1) and runtime screenshots are separate references.
 
 - [Actual screenshots](https://github.com/anjalipv97/habit_tracker/tree/master/evidence/Habitt_Web_2026-12-17T21-09-53-878Z/screenshots)
-- [Successful GitHub Actions validation](https://github.com/anjalipv97/habit_tracker/actions/runs/50237416593)
+- [Successful GitHub Actions validation](https://github.com/anjalipv97/habit_tracker/actions/runs/50241587031)
